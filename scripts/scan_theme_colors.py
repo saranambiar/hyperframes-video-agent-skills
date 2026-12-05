@@ -39,7 +39,10 @@ def iter_files(root: Path, extensions: set[str]) -> list[Path]:
 
 
 def normalize(value: str) -> str:
-    return re.sub(r"\s+", "", value).lower()
+    val = re.sub(r"\s+", "", value).lower()
+    if val.startswith("#") and len(val) in (4, 5):
+        return "#" + "".join(ch * 2 for ch in val[1:])
+    return val
 
 
 def main() -> None:
